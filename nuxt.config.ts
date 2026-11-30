@@ -1,5 +1,32 @@
+import { existsSync } from 'node:fs'
+import { readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-11-17',
+  hooks: {
+    // On Vercel, Nitro sends every page through the ISR cache and skips any "/" route rule, so the
+    // root would always serve the cached (French) copy and never see the visitor's language.
+    // Route "/" to the uncached function, ahead of the ISR catch-all. Added here rather than in
+    // `nitro.hooks`, where it would replace the Vercel preset's own hook of the same name.
+    'nitro:init'(nitro) {
+      if (!nitro.options.preset.startsWith('vercel')) return
+      nitro.hooks.hook('compiled', async () => {
+        const file = join(nitro.options.output.dir, 'config.json')
+        const config = JSON.parse(await readFile(file, 'utf8'))
+        // The uncached function is /__fallback or /__nitro depending on the Nitro version; the ISR
+        // routes all come after the filesystem handler.
+        type Route = { src?: string, dest?: string, handle?: string }
+        const routes: Route[] = config.routes ?? []
+        const uncached = ['__fallback', '__nitro']
+          .find(name => existsSync(join(nitro.options.output.dir, 'functions', `${name}.func`)))
+        const filesystem = routes.findIndex(r => r.handle === 'filesystem')
+        if (!uncached || filesystem === -1) throw new Error('Vercel routes not as expected — check the "/" language redirect')
+        routes.splice(filesystem + 1, 0, { src: '^/$', dest: `/${uncached}` })
+        await writeFile(file, JSON.stringify(config, null, 2))
+      })
+    },
+  },
   site: {
     url: 'https://www.protegey.com',
     name: 'Protegey',
@@ -55,6 +82,10 @@ export default defineNuxtConfig({
     //    since giving them their own Vercel route-rule ISR config collides with
     //    Nitro's vercel preset function bundling)
     '/api/**': { swr: false, cache: false },
+
+    // 3. The root picks the visitor's language (cookie, then Accept-Language) and redirects to /en or
+    //    /ar — a cached copy would hand everyone the first visitor's language, so never cache it.
+    '/': { swr: false, cache: false },
   },
   sitemap: {
     strictNuxtContentPaths: true,
@@ -80,9 +111,9 @@ export default defineNuxtConfig({
   i18n: {
     baseUrl: 'https://www.protegey.com',
     locales: [
-      { code: 'en', iso: 'en-US', file: 'en.json', name: 'English' },
-      { code: 'fr', iso: 'fr-FR', file: 'fr.json', name: 'Français' },
-      { code: 'ar', iso: 'ar-EG', file: 'ar.json', name: 'العربية', dir: 'rtl' }
+      { code: 'en', language: 'en-US', file: 'en.json', name: 'English' },
+      { code: 'fr', language: 'fr-FR', file: 'fr.json', name: 'Français' },
+      { code: 'ar', language: 'ar-EG', file: 'ar.json', name: 'العربية', dir: 'rtl' }
     ],
     defaultLocale: 'fr',
     langDir: 'locales',
@@ -93,7 +124,9 @@ export default defineNuxtConfig({
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'i18n_redirected',
-      redirectOn: 'root'
+      redirectOn: 'root',
+      // Browser/OS language we don't serve (or none sent) → English, not the French default route.
+      fallbackLocale: 'en'
     },
   },
   css: ['~/assets/css/main.css'],
