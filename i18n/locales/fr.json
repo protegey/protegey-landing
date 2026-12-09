@@ -898,7 +898,7 @@
             "sandbox_desc": "Reproduisez chaque résultat de façon déterministe avec une clé API SANDBOX — sans vrai client, document ou entrée de liste.",
             "match_prefix": "commence par",
             "match_exact": "égal exactement à",
-            "kyb_no_sandbox": "Le KYB n'a pas de déclencheur sandbox : le KYB n'a pas de mode sandbox — clés sandbox et live agissent sur les mêmes dossiers — et son résultat n'est jamais automatique : c'est la décision que vous prenez vous-même (PATCH …/decide ou le portail). Pour tester le parcours, invitez une entreprise de test et décidez-la ; c'est un vrai dossier sur votre compte.",
+            "kyb_no_sandbox": "KYB en mode test : les dossiers invités avec une clé sandbox (ou depuis le portail en mode test) sont séparés de vos vrais dossiers, et leurs webhooks kyb.status_changed portent livemode false. Pour éviter de remplir le formulaire, invitez avec un contactName réservé (sandbox_kyb_submit, sandbox_kyb_review, sandbox_kyb_pep, sandbox_kyb_sanctions) : le dossier est soumis aussitôt et criblé avec un résultat connu. La décision reste la vôtre (PATCH …/decide ou le portail).",
             "wh_delivery": "Livraison",
             "wh_method": "Requête",
             "wh_success": "Succès",

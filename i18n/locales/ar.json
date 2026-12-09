@@ -896,7 +896,7 @@
             "sandbox_desc": "Reproduce every outcome deterministically with a SANDBOX API key — no real customer, document or list entry needed.",
             "match_prefix": "starts with",
             "match_exact": "equals exactly",
-            "kyb_no_sandbox": "KYB has no sandbox triggers: KYB has no sandbox mode — sandbox and live keys act on the same applicants — and its outcome is never automated: it is the decision you take yourself (PATCH …/decide or the portal). To test the flow, invite a test business and decide it; it is a real applicant on your account.",
+            "kyb_no_sandbox": "KYB in test mode: applicants invited with a sandbox key (or from the portal in test mode) are separate from your real ones, and their kyb.status_changed webhooks carry livemode false. To skip the form, invite with a reserved contactName (sandbox_kyb_submit, sandbox_kyb_review, sandbox_kyb_pep, sandbox_kyb_sanctions): the application is submitted at once and screened with a known result. The decision stays yours (PATCH …/decide or the portal).",
             "wh_delivery": "Delivery",
             "wh_method": "Request",
             "wh_success": "Success",
