@@ -46,9 +46,10 @@ export default defineNuxtConfig({
   },
   // @ts-expect-error routeRules is a valid top-level Nuxt config option (type definition gap in @nuxt/schema)
   routeRules: {
-    // 1. Cache all pages by default (SWR - Stale While Revalidate)
+    // 1. Security headers on every page. No page cache (swr): each page now redirects to the
+    // visitor's own language (i18n detectBrowserLanguage, redirectOn 'all'), and a cached
+    // response — that redirect included — would be served to every visitor whatever their language.
     '/**': {
-      swr: 3600,
       headers: {
         // Clickjacking — superseded by frame-ancestors in CSP but kept for older browsers
         'X-Frame-Options': 'SAMEORIGIN',
