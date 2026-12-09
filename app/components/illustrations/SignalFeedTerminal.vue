@@ -1,15 +1,15 @@
 <script setup>
 const rawSignals = [
-    { time: '14:32:07.441', type: 'VELOCITY_BREACH',    entity: 'CCA Bank·***4821',       action: 'BLOCK',  risk: 'HIGH' },
-    { time: '14:32:08.203', type: 'SIM_SWAP_PROXIMITY', entity: 'Orange Money·CAR·***7293',action: 'FLAG',   risk: 'MED'  },
-    { time: '14:32:09.847', type: 'LARGE_OUTLIER',      entity: 'BGFI Cameroun·***1149',   action: 'REVIEW', risk: 'MED'  },
-    { time: '14:32:11.012', type: 'IMPOSSIBLE_TRAVEL',  entity: 'MTN MoMo·GH·***9872',    action: 'BLOCK',  risk: 'HIGH' },
-    { time: '14:32:12.589', type: 'RAPID_VELOCITY',     entity: 'MTN CI·***3341',          action: 'FLAG',   risk: 'MED'  },
-    { time: '14:32:13.771', type: 'NEW_DEVICE_ACCESS',  entity: 'Wafacash·***6621',        action: 'FLAG',   risk: 'MED'  },
-    { time: '14:32:15.123', type: 'SYNTHETIC_IDENTITY', entity: 'BCI Mali·***0184',        action: 'BLOCK',  risk: 'HIGH' },
-    { time: '14:32:16.004', type: 'MULE_NETWORK',       entity: 'NFC Bank·***7743',        action: 'REVIEW', risk: 'MED'  },
-    { time: '14:32:17.888', type: 'VELOCITY_BREACH',    entity: 'Airtel Money·Congo·***2291',action: 'BLOCK', risk: 'HIGH' },
-    { time: '14:32:19.033', type: 'GEO_ANOMALY',        entity: 'Afrika Bank·SN·***5519',  action: 'FLAG',   risk: 'MED'  },
+    { time: '14:32:07.441', type: 'VELOCITY_BREACH',    entity: 'Bank·CM·***4821',       action: 'BLOCK',  risk: 'HIGH' },
+    { time: '14:32:08.203', type: 'SIM_SWAP_PROXIMITY', entity: 'Mobile money·CF·***7293',action: 'FLAG',   risk: 'MED'  },
+    { time: '14:32:09.847', type: 'LARGE_OUTLIER',      entity: 'Bank·GA·***1149',   action: 'REVIEW', risk: 'MED'  },
+    { time: '14:32:11.012', type: 'IMPOSSIBLE_TRAVEL',  entity: 'Mobile money·GH·***9872',    action: 'BLOCK',  risk: 'HIGH' },
+    { time: '14:32:12.589', type: 'RAPID_VELOCITY',     entity: 'Mobile money·CI·***3341',          action: 'FLAG',   risk: 'MED'  },
+    { time: '14:32:13.771', type: 'NEW_DEVICE_ACCESS',  entity: 'Transfer·MA·***6621',        action: 'FLAG',   risk: 'MED'  },
+    { time: '14:32:15.123', type: 'SYNTHETIC_IDENTITY', entity: 'Bank·ML·***0184',        action: 'BLOCK',  risk: 'HIGH' },
+    { time: '14:32:16.004', type: 'MULE_NETWORK',       entity: 'Microfinance·NG·***7743',        action: 'REVIEW', risk: 'MED'  },
+    { time: '14:32:17.888', type: 'VELOCITY_BREACH',    entity: 'Mobile money·CG·***2291',action: 'BLOCK', risk: 'HIGH' },
+    { time: '14:32:19.033', type: 'GEO_ANOMALY',        entity: 'Bank·SN·***5519',  action: 'FLAG',   risk: 'MED'  },
 ];
 const terminalSignals = [...rawSignals, ...rawSignals];
 </script>

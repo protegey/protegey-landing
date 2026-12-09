@@ -1077,7 +1077,7 @@
         },
         "step3": {
             "title": "Resolver Layer",
-            "desc": "Four resolvers run in parallel: MSISDN Resolver (African carrier lookup — MTN, Airtel, Safaricom), Device Resolver (fingerprint + IP reputation), Geo Resolver (city/ISP/coordinates), and Time Resolver (business hours, time category)."
+            "desc": "Four resolvers run in parallel: MSISDN Resolver (African mobile carrier lookup), Device Resolver (fingerprint + IP reputation), Geo Resolver (city/ISP/coordinates), and Time Resolver (business hours, time category)."
         },
         "step4": {
             "title": "Feature Engineering",
@@ -1126,7 +1126,7 @@
             "mmo": {
                 "title": "Mobile Money Operators",
                 "subtitle": "Telcos & Mobile Wallets",
-                "description": "Purpose-built for the unique risks of mobile money: native SIM swap detection using African carrier lookups (MTN, Airtel, Safaricom), velocity tracking, and MSISDN resolution to stop deposit fraud before it spreads."
+                "description": "Purpose-built for the unique risks of mobile money: native SIM swap detection using African mobile carrier lookups, velocity tracking, and MSISDN resolution to stop deposit fraud before it spreads."
             },
             "fintech": {
                 "title": "Fintechs",
@@ -1779,7 +1779,7 @@
             },
             "mobile_money": {
                 "title": "Mobile money operators",
-                "body": "Built for ecosystems like Orange Money, MTN MoMo and Moov Money — address identity, account and transaction-related risks through supported integrations and configured controls."
+                "body": "Built for mobile money ecosystems — address identity, account and transaction-related risks through supported integrations and configured controls."
             },
             "fintechs": {
                 "title": "Fintechs and digital financial services",

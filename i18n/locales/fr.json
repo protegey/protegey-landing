@@ -1077,7 +1077,7 @@
         },
         "step3": {
             "title": "Couche de Résolveurs",
-            "desc": "Quatre résolveurs s'exécutent en parallèle : Résolveur MSISDN (recherche opérateur africain — MTN, Airtel, Safaricom), Résolveur Appareil (empreinte + réputation IP), Résolveur Géo (ville/ISP/coordonnées) et Résolveur Temporel (heures ouvrables, catégorie horaire)."
+            "desc": "Quatre résolveurs s'exécutent en parallèle : Résolveur MSISDN (recherche des opérateurs mobiles africains), Résolveur Appareil (empreinte + réputation IP), Résolveur Géo (ville/ISP/coordonnées) et Résolveur Temporel (heures ouvrables, catégorie horaire)."
         },
         "step4": {
             "title": "Ingénierie des Fonctionnalités",
@@ -1126,7 +1126,7 @@
             "mmo": {
                 "title": "Opérateurs Mobile Money",
                 "subtitle": "Télécoms & Portefeuilles Mobiles",
-                "description": "Conçu pour les risques spécifiques du mobile money : détection native des échanges de SIM via les opérateurs africains (MTN, Airtel, Safaricom), suivi de vélocité et résolution MSISDN pour stopper la fraude aux dépôts avant qu'elle ne se propage."
+                "description": "Conçu pour les risques spécifiques du mobile money : détection native des échanges de SIM via les opérateurs mobiles africains, suivi de vélocité et résolution MSISDN pour stopper la fraude aux dépôts avant qu'elle ne se propage."
             },
             "fintech": {
                 "title": "Fintechs",
@@ -1779,7 +1779,7 @@
             },
             "mobile_money": {
                 "title": "Opérateurs de mobile money",
-                "body": "Conçu pour des écosystèmes comme Orange Money, MTN MoMo et Moov Money — traitez les risques liés à l'identité, au compte et aux transactions grâce à des intégrations prises en charge et des contrôles configurés."
+                "body": "Conçu pour les écosystèmes de mobile money — traitez les risques liés à l'identité, au compte et aux transactions grâce à des intégrations prises en charge et des contrôles configurés."
             },
             "fintechs": {
                 "title": "Fintechs et services financiers digitaux",

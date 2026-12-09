@@ -1,17 +1,17 @@
 <script setup>
 const rawSignals = [
-    { time: '14:32:07.441', type: 'VELOCITY_BREACH',    entity: 'MTN·GH·***4821',     action: 'BLOCK',  risk: 'HIGH' },
-    { time: '14:32:08.203', type: 'SIM_SWAP_PROXIMITY', entity: 'Orange·SN·***7293',   action: 'FLAG',   risk: 'MED'  },
-    { time: '14:32:09.847', type: 'LARGE_OUTLIER',      entity: 'GTBank·NG·***1149',   action: 'REVIEW', risk: 'MED'  },
-    { time: '14:32:11.012', type: 'IMPOSSIBLE_TRAVEL',  entity: 'Absa·ZA·***9872',     action: 'BLOCK',  risk: 'HIGH' },
-    { time: '14:32:12.589', type: 'RAPID_VELOCITY',     entity: 'Ecobank·CI·***3341',  action: 'FLAG',   risk: 'MED'  },
-    { time: '14:32:13.771', type: 'NEW_DEVICE_ACCESS',  entity: 'M-Pesa·KE·***6621',   action: 'FLAG',   risk: 'MED'  },
-    { time: '14:32:15.123', type: 'SYNTHETIC_IDENTITY', entity: 'Zenith·NG·***0184',   action: 'BLOCK',  risk: 'HIGH' },
-    { time: '14:32:16.004', type: 'MULE_NETWORK',       entity: 'UBA·GH·***7743',      action: 'REVIEW', risk: 'MED'  },
-    { time: '14:32:17.888', type: 'VELOCITY_BREACH',    entity: 'Airtel·TZ·***2291',   action: 'BLOCK',  risk: 'HIGH' },
-    { time: '14:32:19.033', type: 'GEO_ANOMALY',        entity: 'Standard·ZA·***5519', action: 'FLAG',   risk: 'MED'  },
-    { time: '14:32:20.441', type: 'PEP_MATCH',          entity: 'Access·NG·***3302',   action: 'BLOCK',  risk: 'HIGH' },
-    { time: '14:32:21.820', type: 'SANCTIONS_HIT',      entity: 'BCI·SN·***8870',      action: 'BLOCK',  risk: 'HIGH' },
+    { time: '14:32:07.441', type: 'VELOCITY_BREACH',    entity: 'Mobile money·GH·***4821',     action: 'BLOCK',  risk: 'HIGH' },
+    { time: '14:32:08.203', type: 'SIM_SWAP_PROXIMITY', entity: 'Mobile money·SN·***7293',   action: 'FLAG',   risk: 'MED'  },
+    { time: '14:32:09.847', type: 'LARGE_OUTLIER',      entity: 'Bank·NG·***1149',   action: 'REVIEW', risk: 'MED'  },
+    { time: '14:32:11.012', type: 'IMPOSSIBLE_TRAVEL',  entity: 'Bank·ZA·***9872',     action: 'BLOCK',  risk: 'HIGH' },
+    { time: '14:32:12.589', type: 'RAPID_VELOCITY',     entity: 'Bank·CI·***3341',  action: 'FLAG',   risk: 'MED'  },
+    { time: '14:32:13.771', type: 'NEW_DEVICE_ACCESS',  entity: 'Mobile money·KE·***6621',   action: 'FLAG',   risk: 'MED'  },
+    { time: '14:32:15.123', type: 'SYNTHETIC_IDENTITY', entity: 'Fintech·NG·***0184',   action: 'BLOCK',  risk: 'HIGH' },
+    { time: '14:32:16.004', type: 'MULE_NETWORK',       entity: 'Bank·GH·***7743',      action: 'REVIEW', risk: 'MED'  },
+    { time: '14:32:17.888', type: 'VELOCITY_BREACH',    entity: 'Mobile money·TZ·***2291',   action: 'BLOCK',  risk: 'HIGH' },
+    { time: '14:32:19.033', type: 'GEO_ANOMALY',        entity: 'Bank·ZA·***5519', action: 'FLAG',   risk: 'MED'  },
+    { time: '14:32:20.441', type: 'PEP_MATCH',          entity: 'Bank·NG·***3302',   action: 'BLOCK',  risk: 'HIGH' },
+    { time: '14:32:21.820', type: 'SANCTIONS_HIT',      entity: 'Microfinance·SN·***8870',      action: 'BLOCK',  risk: 'HIGH' },
 ]
 
 const signals = [...rawSignals, ...rawSignals]
