@@ -5,6 +5,8 @@
     <div class="relative">
       <Hero />
       <FrictionStrip />
+      <!-- Partner logos strip — ready, hidden for now. To show it: uncomment this line and the PartnersStrip import below. -->
+      <!-- <PartnersStrip /> -->
       <Challenge />
       <ConnectedPlatform />
       <KycKybSpotlight />
@@ -29,6 +31,7 @@ import { onMounted } from 'vue'
 import SplashOverlay from '~/components/sections/SplashOverlay.vue'
 import Hero from '~/components/sections/Hero.vue'
 import FrictionStrip from '~/components/sections/FrictionStrip.vue'
+// import PartnersStrip from '~/components/sections/PartnersStrip.vue'
 import Challenge from '~/components/sections/Challenge.vue'
 import ConnectedPlatform from '~/components/sections/ConnectedPlatform.vue'
 import KycKybSpotlight from '~/components/sections/KycKybSpotlight.vue'
