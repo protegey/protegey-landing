@@ -188,6 +188,13 @@
                     </DocSection>
                     </ModuleGroup>
 
+                    <!-- Data erasure (customer / KYB applicant) -->
+                    <DocSection id="data-erasure" :icon="Delete02Icon" :title="t('api_docs.data_erasure_title')" :body="t('api_docs.data_erasure_desc')">
+                        <p class="mt-3 text-xs text-neutral-500 dark:text-neutral-400">{{ t('api_docs.data_erasure_kept_note') }}</p>
+                        <p class="mt-1.5 text-xs text-neutral-500 dark:text-neutral-400">{{ t('api_docs.data_erasure_dry_run_note') }}</p>
+                        <CatalogModule module-key="dataErasure" />
+                    </DocSection>
+
                     <!-- Sandbox scenarios (generated catalog) -->
                     <DocSection id="catalog-sandbox" :icon="TestTube01Icon" :title="t('api_docs.catalog.sandbox_title')" :body="t('api_docs.catalog.sandbox_desc')">
                         <CatalogSandbox />
@@ -243,7 +250,7 @@ import CatalogWebhooks from '~/components/catalog/CatalogWebhooks.vue'
 import CatalogErrorFormat from '~/components/catalog/CatalogErrorFormat.vue'
 import {
     LockKeyIcon, Package01Icon, Exchange01Icon, FingerPrintIcon, Shield01Icon,
-    SmartPhone01Icon, Activity01Icon, Share01Icon, WebhookIcon, Alert02Icon, Notification01Icon, Link01Icon,
+    SmartPhone01Icon, Activity01Icon, Share01Icon, Delete02Icon, WebhookIcon, Alert02Icon, Notification01Icon, Link01Icon,
     JavaScriptIcon, ReactIcon, PhpIcon, JavaIcon, DartIcon, MicrosoftIcon,
     Building01Icon, Book02Icon, TestTube01Icon, Download01Icon
 } from '@hugeicons/core-free-icons'
@@ -376,6 +383,7 @@ const navItems = [
     { id: 'device-events', labelKey: 'api_docs.nav_device' },
     { id: 'behavioral-events', labelKey: 'api_docs.nav_behavioral' },
     { id: 'shared-signal', labelKey: 'api_docs.nav_shared_signal' },
+    { id: 'data-erasure', labelKey: 'api_docs.nav_data_erasure' },
     { id: 'group-reference', labelKey: 'api_docs.catalog.nav_group_reference', isGroup: true },
     { id: 'catalog-sandbox', labelKey: 'api_docs.catalog.nav_sandbox' },
     { id: 'webhooks', labelKey: 'api_docs.nav_webhooks' },

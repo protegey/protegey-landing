@@ -231,7 +231,7 @@ function render(lang, locale) {
                 <h5 id="${anchor}-ep-${slug(d.id)}"><span class="method m-${esc(d.method)}">${esc(d.method)}</span> <code>${esc(d.path)}</code></h5>
                 <p>${prose(L(d.summary))}</p>
                 ${d.notes ? `<p class="callout"><b>${esc(tc('notes'))} :</b> ${prose(L(d.notes))}</p>` : ''}
-                ${['pathParams', 'query', 'body'].map((loc) => (d[loc]?.length ? `<p class="label">${esc(tc(`loc_${loc}`))}</p>${params(d[loc])}` : '')).join('')}
+                ${['pathParams', 'query', 'body'].map((loc) => (d[loc]?.length ? `<p class="label">${esc(tc(`loc_${loc}`))}</p>${params(loc === 'pathParams' ? d[loc].map((p) => ({ ...p, required: true })) : d[loc])}` : '')).join('')}
                 ${!d.pathParams?.length && !d.query?.length && !d.body?.length ? `<p class="muted">${esc(tc('no_params'))}</p>` : ''}
                 <p class="label">${esc(tc('example_request'))}</p>${pre(buildCurl(d))}
                 <p class="meta-line">${esc(tc('success'))} : <span class="status ${statusClass(d.successStatus)}">HTTP ${esc(d.successStatus)}</span>
@@ -362,6 +362,11 @@ function render(lang, locale) {
                 ${s.module ? moduleReference(s.module, `ref-${s.key}`) : ''}`, { group: g.id }))
         }
     }
+
+    chapters.push(chapter('data-erasure', t('data_erasure_title'), `
+        <p>${esc(t('data_erasure_desc'))}</p>
+        <ul class="notes"><li>${esc(t('data_erasure_kept_note'))}</li><li>${esc(t('data_erasure_dry_run_note'))}</li></ul>
+        ${moduleReference('dataErasure', 'ref-data-erasure')}`))
 
     const sb = index.sandboxScenarios
     const sandboxModuleLabel = (k) => L(moduleMeta(k === 'sanctions' ? 'screening' : k)?.title) || k

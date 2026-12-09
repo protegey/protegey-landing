@@ -190,7 +190,8 @@ onBeforeUnmount(() => lazy.stop())
                             <template v-for="loc in ['pathParams', 'query', 'body']" :key="loc">
                                 <div v-if="d[loc]?.length" class="mt-3">
                                     <h6 class="mb-1.5 text-[10px] font-bold uppercase tracking-wide text-neutral-400">{{ t(`api_docs.catalog.loc_${loc}`) }}</h6>
-                                    <CatalogParams :params="d[loc]" :filter="filter" />
+                                    <!-- A path parameter is always required (the catalog does not flag it). -->
+                                    <CatalogParams :params="loc === 'pathParams' ? d[loc].map((p) => ({ ...p, required: true })) : d[loc]" :filter="filter" />
                                 </div>
                             </template>
                             <p v-if="!d.pathParams?.length && !d.query?.length && !d.body?.length" class="mt-1 text-xs text-neutral-500">{{ t('api_docs.catalog.no_params') }}</p>
