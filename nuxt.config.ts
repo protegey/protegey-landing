@@ -123,8 +123,12 @@ export default defineNuxtConfig({
     },
     detectBrowserLanguage: {
       useCookie: true,
-      cookieKey: 'i18n_redirected',
-      redirectOn: 'root',
+      // Renamed from 'i18n_redirected': with redirectOn 'root', opening any other page first (a
+      // shared /blog or /about link) silently stored 'fr' for a year, so those visitors stayed
+      // on French whatever their browser said. A new key ignores those stale cookies.
+      cookieKey: 'protegey_lang',
+      // Every page, not only '/': most visitors arrive on a shared deep link, not the home page.
+      redirectOn: 'all',
       // Browser/OS language we don't serve (or none sent) → English, not the French default route.
       fallbackLocale: 'en'
     },
