@@ -5,7 +5,8 @@
 //
 // No npm dependency: the HTML is built here, then printed by a local Chrome/Chromium in headless
 // mode (CHROME_PATH, or the usual install locations). Chrome ≥ 131 is needed for the page-number
-// margin boxes.
+// margin boxes — but Chrome 131 itself (Playwright's chromium-1148) drops the cover's content onto
+// page 2, over the table of contents: build with a current Chrome and check page 1 before shipping.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
