@@ -1339,19 +1339,10 @@
         "cta": "Reach out at careers{'@'}protegey.com"
     },
     "faq": {
+        "badge": "FAQ",
         "title": "Frequently Asked Questions",
-        "subtitle": "Clear answers to questions about Protegey's role and mission.",
-        "q1": "What is Protegey used for?",
-        "a1": "Protegey is used by financial institutions to detect and prevent fraud in real time. It enables teams to share anonymized fraud alerts and intelligence across our secure network to stop professional fraudsters before they attack your system.",
-        "q2": "Is Protegey a bank or a regulator?",
-        "a2": "No, Protegey is a technology platform. We provide the infrastructure that allows banks, fintechs, and regulators to collaborate. We do not process payments ourselves nor do we act as a legal oversight body.",
-        "q3": "How is Protegey different from internal fraud systems?",
-        "a3": "Internal systems only analyze your own data. Protegey provides a cross-institutional view, alerting you to threats that have been detected by other partners in the network, giving you a wider and more proactive defense.",
-        "q4": "Can multiple institutions share alerts?",
-        "a4": "Yes. Our Signal network specifically enables secure, privacy-preserving sharing of fraud signals between verified participants. This allows the entire ecosystem to benefit from collective intelligence.",
-        "q5": "Is Protegey focused on Africa?",
-        "a5": "Yes. Protegey is purpose-built for the unique challenges of the African financial landscape, with deep integration and coverage for regional systems like GIM-UEMOA and GIMAC.",
-        "badge": "FAQ"
+        "subtitle": "Answers to the questions financial institutions ask us most — from onboarding and monitoring to AI, security and pricing.",
+        "demo_cta": "Request a demo"
     },
     "seo": {
         "global": {

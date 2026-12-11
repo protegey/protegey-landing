@@ -1339,19 +1339,10 @@
         "cta": "Écrivez-nous à careers{'@'}protegey.com"
     },
     "faq": {
+        "badge": "FAQ",
         "title": "Questions Fréquemment Posées",
-        "subtitle": "Réponses claires aux questions sur le rôle et la mission de Protegey.",
-        "q1": "À quoi sert Protegey ?",
-        "a1": "Protegey est utilisé par les institutions financières pour détecter et prévenir la fraude en temps réel. Il permet aux équipes de partager des alertes de fraude et des renseignements anonymisés via notre réseau sécurisé pour arrêter les fraudeurs professionnels avant qu'ils n'attaquent votre système.",
-        "q2": "Protegey est-il une banque ou un régulateur ?",
-        "a2": "Non, Protegey est une plateforme technologique. Nous fournissons l'infrastructure qui permet aux banques, aux fintechs et aux régulateurs de collaborer. Nous ne traitons pas les paiements nous-mêmes et nous n'agissons pas en tant qu'organisme de surveillance légale.",
-        "q3": "En quoi Protegey est-il différent des systèmes de fraude internes ?",
-        "a3": "Les systèmes internes n'analysent que vos propres données. Protegey offre une vue inter-institutionnelle, vous alertant des menaces détectées par d'autres partenaires du réseau, vous offrant ainsi une défense plus large et proactive.",
-        "q4": "Plusieurs institutions peuvent-elles partager des alertes ?",
-        "a4": "Oui. Notre réseau Signal permet spécifiquement le partage sécurisé et respectueux de la vie privée des signaux de fraude entre participants vérifiés. Cela permet à tout l'écosystème de bénéficier d'une intelligence collective.",
-        "q5": "Protegey est-il axé sur l'Afrique ?",
-        "a5": "Oui. Protegey est conçu sur mesure pour les défis uniques du paysage financier africain, avec une intégration et une couverture approfondies des systèmes régionaux tels que GIM-UEMOA et GIMAC.",
-        "badge": "FAQ"
+        "subtitle": "Les réponses aux questions que les institutions financières nous posent le plus — de l'entrée en relation à la surveillance, en passant par l'IA, la sécurité et les tarifs.",
+        "demo_cta": "Demander une démo"
     },
     "seo": {
         "global": {
