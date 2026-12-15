@@ -108,7 +108,7 @@
               </NuxtLink>
             </li>
             <li>
-              <NuxtLink :to="localePath('blog')" class="hover:text-primary-400 transition-colors">
+              <NuxtLink :to="blogUrl(locale)" class="hover:text-primary-400 transition-colors">
                 {{ $t('footer.links.blog') }}
               </NuxtLink>
             </li>
@@ -224,4 +224,5 @@ import { computed } from 'vue'
 
 const currentYear = computed(() => new Date().getFullYear())
 const localePath = useLocalePath()
+const { locale } = useI18n()
 </script>

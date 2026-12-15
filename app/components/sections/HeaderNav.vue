@@ -150,7 +150,7 @@ const solutionItems = [
 const resourceItems = [
   { key: 'api_docs', to: 'api-docs', icon: DocumentValidationIcon },
   { key: 'who_its_for', to: 'who-its-for', icon: UserGroupIcon },
-  { key: 'blog', to: 'blog', icon: News01Icon },
+  { key: 'blog', to: 'blog', external: true, icon: News01Icon },
   { key: 'trust', to: 'trust', icon: Shield01Icon },
   { key: 'regulatory_alignment', to: 'regulatory-alignment', icon: JusticeScale01Icon },
 ]
@@ -279,7 +279,7 @@ const getIndustries = () => {
             </button>
             <transition name="dropdown">
               <div v-if="activeDropdown === 'resources'" class="absolute left-1/2 -translate-x-1/2 top-[calc(100%-0.5rem)] w-[320px] bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-2xl p-3 grid gap-1">
-                <NuxtLink v-for="item in resourceItems" :key="item.key" :to="localePath(item.to)" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors group">
+                <NuxtLink v-for="item in resourceItems" :key="item.key" :to="item.external ? blogUrl(locale) : localePath(item.to)" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors group">
                     <HugeiconsIcon :icon="item.icon" :size="18" class="text-neutral-400 group-hover:text-primary-500" />
                     <span class="text-sm font-medium text-neutral-800 dark:text-neutral-200">{{ $t(`footer.links.${item.key}`) }}</span>
                 </NuxtLink>
@@ -456,7 +456,7 @@ const getIndustries = () => {
               <div class="flex flex-col mobile-nav-item">
                 <div class="py-2 text-neutral-400 dark:text-neutral-500 uppercase tracking-[0.2em] text-[10px] font-bold">{{ $t('nav.resources') }}</div>
                 <div class="mt-2 grid gap-1">
-                  <NuxtLink v-for="item in resourceItems" :key="item.key" :to="localePath(item.to)" @click="toggleMenu" class="py-3 px-3 rounded-xl text-sm font-bold text-neutral-700 dark:text-neutral-300 active:bg-neutral-100 dark:active:bg-neutral-900 flex items-center gap-3">
+                  <NuxtLink v-for="item in resourceItems" :key="item.key" :to="item.external ? blogUrl(locale) : localePath(item.to)" @click="toggleMenu" class="py-3 px-3 rounded-xl text-sm font-bold text-neutral-700 dark:text-neutral-300 active:bg-neutral-100 dark:active:bg-neutral-900 flex items-center gap-3">
                     <HugeiconsIcon :icon="item.icon" :size="18" class="text-neutral-400" />
                     {{ $t(`footer.links.${item.key}`) }}
                   </NuxtLink>

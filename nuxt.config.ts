@@ -46,6 +46,14 @@ export default defineNuxtConfig({
   },
   // @ts-expect-error routeRules is a valid top-level Nuxt config option (type definition gap in @nuxt/schema)
   routeRules: {
+    // The blog moved to its own site (Ghost). Old landing blog URLs — including the former
+    // Notion articles — go to the blog home in the matching language.
+    '/blog': { redirect: { to: 'https://blog.protegey.com/fr/', statusCode: 301 } },
+    '/blog/**': { redirect: { to: 'https://blog.protegey.com/fr/', statusCode: 301 } },
+    '/en/blog': { redirect: { to: 'https://blog.protegey.com/', statusCode: 301 } },
+    '/en/blog/**': { redirect: { to: 'https://blog.protegey.com/', statusCode: 301 } },
+    '/ar/blog': { redirect: { to: 'https://blog.protegey.com/', statusCode: 301 } },
+    '/ar/blog/**': { redirect: { to: 'https://blog.protegey.com/', statusCode: 301 } },
     // 1. Security headers on every page. No page cache (swr): each page now redirects to the
     // visitor's own language (i18n detectBrowserLanguage, redirectOn 'all'), and a cached
     // response — that redirect included — would be served to every visitor whatever their language.
