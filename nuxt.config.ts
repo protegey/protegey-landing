@@ -67,7 +67,7 @@ export default defineNuxtConfig({
         'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
         // Content Security Policy
         // script-src requires 'unsafe-inline' for Nuxt SSR hydration payload scripts.
-        // All external calls to Notion (blog CMS) / Resend (forms) are server-side only — not in connect-src.
+        // Notion / Resend calls are server-side only; the browser reads the blog's RSS (latest articles).
         // Vercel Analytics script is loaded from same origin via the @vercel/analytics package.
         'Content-Security-Policy': [
           "default-src 'none'",
@@ -75,7 +75,7 @@ export default defineNuxtConfig({
           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
           "font-src 'self' https://fonts.gstatic.com",
           "img-src 'self' data: blob: https://blog.protegey.com https://images.squarespace-cdn.com https://www.tonyelumelufoundation.org",
-          "connect-src 'self' https://vitals.vercel-insights.com",
+          "connect-src 'self' https://vitals.vercel-insights.com https://blog.protegey.com",
           "frame-src 'none'",
           "frame-ancestors 'none'",
           "base-uri 'self'",

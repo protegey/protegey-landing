@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { HugeiconsIcon } from '@hugeicons/vue'
 import { ArrowRight01Icon } from '@hugeicons/core-free-icons'
-import { blogUrl } from '~/composables/blogUrl'
+import { BLOG_URL, blogUrl } from '~/composables/blogUrl'
 
 type Lang = 'en' | 'fr' | 'ar'
 interface LatestPost { title: string, url: string, excerpt: string, image: string | null, date: string }
@@ -12,12 +12,39 @@ const lang = computed<Lang>(() => (['en', 'fr', 'ar'].includes(locale.value) ? l
 // The blog is in English and French; Arabic visitors get the English articles.
 const feedLang = computed(() => (lang.value === 'fr' ? 'fr' : 'en'))
 
-const { data } = await useFetch<{ posts: LatestPost[] }>('/api/blog/latest', {
-    query: { lang: feedLang },
-    key: computed(() => `latest-posts-${feedLang.value}`),
-    default: () => ({ posts: [] }),
-})
-const posts = computed(() => data.value?.posts ?? [])
+// Read in the visitor's browser: the blog sits behind Cloudflare, which refuses requests coming
+// from hosting providers (the landing's servers), but serves real browsers. The blog's proxy sends
+// Access-Control-Allow-Origin on its RSS feeds for this.
+const posts = ref<LatestPost[]>([])
+
+const textOf = (el: Element | null | undefined) => el?.textContent?.trim() ?? ''
+
+async function load() {
+    try {
+        const res = await fetch(`${BLOG_URL}${feedLang.value === 'fr' ? '/fr' : ''}/rss/`)
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        const xml = new DOMParser().parseFromString(await res.text(), 'text/xml')
+        posts.value = [...xml.querySelectorAll('item')].slice(0, 3).map((item) => {
+            // The description is HTML: keep the text of its first paragraph.
+            const html = new DOMParser().parseFromString(textOf(item.querySelector('description')), 'text/html')
+            const text = textOf(html.querySelector('p') ?? html.body).replace(/\s+/g, ' ')
+            return {
+                title: textOf(item.querySelector('title')),
+                url: textOf(item.querySelector('link')),
+                excerpt: text.length > 180 ? `${text.slice(0, 177).replace(/\s+\S*$/, '')}…` : text,
+                image: item.getElementsByTagNameNS('http://search.yahoo.com/mrss/', 'content')[0]?.getAttribute('url') ?? null,
+                date: textOf(item.querySelector('pubDate')),
+            }
+        }).filter((p) => p.title && p.url.startsWith(BLOG_URL))
+    } catch (error) {
+        // Blog unreachable: the section stays hidden.
+        console.warn('Latest blog posts unavailable:', error)
+        posts.value = []
+    }
+}
+
+onMounted(load)
+watch(feedLang, load)
 
 const copy = {
     eyebrow: { en: 'From the blog', fr: 'Le blog', ar: 'من المدونة' },
