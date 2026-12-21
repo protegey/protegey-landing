@@ -5,6 +5,7 @@
     <div class="relative">
       <Hero />
       <FrictionStrip />
+      <Outcomes />
       <!-- Partner logos strip — ready, hidden for now. To show it: uncomment this line and the PartnersStrip import below. -->
       <!-- <PartnersStrip /> -->
       <Challenge />
@@ -19,6 +20,7 @@
       <Integration2 />
       <Regulated2 />
       <Insights2 />
+      <LatestPosts />
       <FinalCta2 />
       <FAQ />
       <WaitlistDemo />
@@ -31,6 +33,7 @@ import { onMounted } from 'vue'
 import SplashOverlay from '~/components/sections/SplashOverlay.vue'
 import Hero from '~/components/sections/Hero.vue'
 import FrictionStrip from '~/components/sections/FrictionStrip.vue'
+import Outcomes from '~/components/sections/Outcomes.vue'
 // import PartnersStrip from '~/components/sections/PartnersStrip.vue'
 import Challenge from '~/components/sections/Challenge.vue'
 import ConnectedPlatform from '~/components/sections/ConnectedPlatform.vue'
@@ -44,6 +47,7 @@ import SdkStrip from '~/components/sections/SdkStrip.vue'
 import Integration2 from '~/components/sections/Integration2.vue'
 import Regulated2 from '~/components/sections/Regulated2.vue'
 import Insights2 from '~/components/sections/Insights2.vue'
+import LatestPosts from '~/components/sections/LatestPosts.vue'
 import FinalCta2 from '~/components/sections/FinalCta2.vue'
 import FAQ from '~/components/sections/FAQ.vue'
 import WaitlistDemo from '~/components/sections/WaitlistDemo.vue'

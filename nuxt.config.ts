@@ -74,7 +74,7 @@ export default defineNuxtConfig({
           "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
           "font-src 'self' https://fonts.gstatic.com",
-          "img-src 'self' data: blob: https://images.squarespace-cdn.com https://www.tonyelumelufoundation.org",
+          "img-src 'self' data: blob: https://blog.protegey.com https://images.squarespace-cdn.com https://www.tonyelumelufoundation.org",
           "connect-src 'self' https://vitals.vercel-insights.com",
           "frame-src 'none'",
           "frame-ancestors 'none'",
