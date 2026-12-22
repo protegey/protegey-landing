@@ -11,17 +11,17 @@ export interface Outcome {
   body: Text
 }
 
-export const OUTCOMES_HEADER: { eyebrow: Text, title: Text, intro: Text } = {
-  eyebrow: { en: 'Key outcomes', fr: 'Résultats clés', ar: 'النتائج الرئيسية' },
-  title: {
+export const OUTCOMES_HEADER: { title: Text, subtitle: Text, tagline: Text } = {
+  title: { en: 'Key Outcomes', fr: 'Résultats clés', ar: 'النتائج الرئيسية' },
+  subtitle: {
+    en: '10 benefits Risk and Compliance teams get from using PROTEGEY.',
+    fr: '10 bénéfices que les équipes Risque et Conformité tirent de PROTEGEY.',
+    ar: '10 فوائد تحصل عليها فرق المخاطر والامتثال من استخدام PROTEGEY.',
+  },
+  tagline: {
     en: 'Better intelligence. Stronger controls. Smarter decisions.',
     fr: 'Une meilleure intelligence. Des contrôles renforcés. Des décisions plus éclairées.',
     ar: 'استخبارات أفضل. ضوابط أقوى. قرارات أذكى.',
-  },
-  intro: {
-    en: 'Transform how your institution prevents financial crime, manages risk and meets evolving regulatory expectations through one AI-native infrastructure.',
-    fr: "Transformez la façon dont votre institution prévient la criminalité financière, gère les risques et répond à des exigences réglementaires en constante évolution, grâce à une seule infrastructure native IA.",
-    ar: 'غيّروا الطريقة التي تمنع بها مؤسستكم الجرائم المالية وتدير المخاطر وتستجيب للمتطلبات التنظيمية المتطورة، من خلال بنية تحتية واحدة أصيلة بالذكاء الاصطناعي.',
   },
 }
 

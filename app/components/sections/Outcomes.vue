@@ -28,22 +28,22 @@ const icons: Record<string, unknown> = {
 <template>
     <section id="outcomes" class="relative bg-neutral-50 dark:bg-neutral-950 pt-16 md:pt-20 pb-16 overflow-hidden">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center mb-12 md:mb-14">
-                <div class="text-xs font-bold tracking-widest uppercase text-primary-600 dark:text-primary-400 mb-5">
-                    {{ OUTCOMES_HEADER.eyebrow[lang] }}
-                </div>
-                <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white mb-6 tracking-tight leading-tight text-balance">
+            <div class="max-w-4xl mx-auto text-center mb-12 md:mb-14">
+                <h2 class="text-4xl md:text-6xl font-extrabold text-neutral-900 dark:text-white tracking-tight leading-none mb-5">
                     {{ OUTCOMES_HEADER.title[lang] }}
                 </h2>
-                <p class="text-lg text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                    {{ OUTCOMES_HEADER.intro[lang] }}
+                <p class="text-xl md:text-2xl font-semibold text-neutral-700 dark:text-neutral-200 leading-snug mb-4 text-balance">
+                    {{ OUTCOMES_HEADER.subtitle[lang] }}
+                </p>
+                <p class="text-lg md:text-xl font-bold text-primary-600 dark:text-primary-400 text-balance">
+                    {{ OUTCOMES_HEADER.tagline[lang] }}
                 </p>
             </div>
         </div>
 
         <!-- Endless strip across the full width: two identical copies of the cards slide by one copy's
              width, so the loop has no seam. Paused on hover; static and scrollable with reduced motion. -->
-        <div class="outcomes-marquee group overflow-hidden" :aria-label="OUTCOMES_HEADER.eyebrow[lang]" role="region">
+        <div class="outcomes-marquee group overflow-hidden" :aria-label="OUTCOMES_HEADER.title[lang]" role="region">
             <div class="outcomes-marquee-track flex w-max group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">
                 <div v-for="copy in 2" :key="copy" class="flex gap-5 pe-5" :aria-hidden="copy === 2 ? 'true' : undefined">
                 <article v-for="item in OUTCOMES" :key="`${copy}-${item.id}`"
@@ -51,7 +51,7 @@ const icons: Record<string, unknown> = {
                     <div class="w-11 h-11 rounded-xl bg-primary-500/10 text-primary-600 dark:text-primary-400 flex items-center justify-center mb-5">
                         <HugeiconsIcon :icon="icons[item.id]" :size="22" />
                     </div>
-                    <h3 class="font-bold text-lg text-neutral-900 dark:text-white leading-snug mb-2">
+                    <h3 class="font-extrabold text-xl text-neutral-900 dark:text-white leading-snug mb-2">
                         {{ item.title[lang] }}
                     </h3>
                     <p class="text-sm font-semibold text-primary-700 dark:text-primary-300 leading-relaxed mb-3">
