@@ -26,7 +26,7 @@ const icons: Record<string, unknown> = {
 </script>
 
 <template>
-    <section id="outcomes" class="relative bg-neutral-50 dark:bg-neutral-950 pt-24 md:pt-28 pb-16 overflow-hidden">
+    <section id="outcomes" class="relative bg-neutral-50 dark:bg-neutral-950 pt-16 md:pt-20 pb-16 overflow-hidden">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mx-auto text-center mb-12 md:mb-14">
                 <div class="text-xs font-bold tracking-widest uppercase text-primary-600 dark:text-primary-400 mb-5">
