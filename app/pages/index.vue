@@ -5,6 +5,7 @@
     <div class="relative">
       <Hero />
       <Outcomes />
+      <LatestPosts />
       <!-- Partner logos strip — ready, hidden for now. To show it: uncomment this line and the PartnersStrip import below. -->
       <!-- <PartnersStrip /> -->
       <Challenge />
@@ -19,7 +20,6 @@
       <Integration2 />
       <Regulated2 />
       <Insights2 />
-      <LatestPosts />
       <FinalCta2 />
       <FAQ />
       <WaitlistDemo />
