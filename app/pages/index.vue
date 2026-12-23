@@ -5,7 +5,6 @@
     <div class="relative">
       <Hero />
       <Outcomes />
-      <LatestPosts />
       <!-- Partner logos strip — ready, hidden for now. To show it: uncomment this line and the PartnersStrip import below. -->
       <!-- <PartnersStrip /> -->
       <Challenge />
@@ -45,7 +44,6 @@ import SdkStrip from '~/components/sections/SdkStrip.vue'
 import Integration2 from '~/components/sections/Integration2.vue'
 import Regulated2 from '~/components/sections/Regulated2.vue'
 import Insights2 from '~/components/sections/Insights2.vue'
-import LatestPosts from '~/components/sections/LatestPosts.vue'
 import FinalCta2 from '~/components/sections/FinalCta2.vue'
 import FAQ from '~/components/sections/FAQ.vue'
 import WaitlistDemo from '~/components/sections/WaitlistDemo.vue'
